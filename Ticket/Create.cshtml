@@ -1,0 +1,87 @@
+@model BusTicketing.DTOs.CreateTicketInputDto
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Create Ticket</h2>
+
+<form asp-action="Create" method="post" id="ticketForm">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5>From</h5>
+
+            <div class="mb-3">
+                <label asp-for="FromMunicipalityId" class="form-label">Municipality</label>
+                <select asp-for="FromMunicipalityId" asp-items="ViewBag.Municipalities" class="form-select" id="FromMunicipalityId" required>
+                    <option value="">-- Select Municipality --</option>
+                </select>
+                <span asp-validation-for="FromMunicipalityId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FromBarangayId" class="form-label">Barangay</label>
+                <select asp-for="FromBarangayId" asp-items="ViewBag.FromBarangays" class="form-select" id="FromBarangayId" required>
+                    <option value="">-- Select Barangay --</option>
+                </select>
+                <span asp-validation-for="FromBarangayId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h5>To</h5>
+
+            <div class="mb-3">
+                <label asp-for="ToMunicipalityId" class="form-label">Municipality</label>
+                <select asp-for="ToMunicipalityId" asp-items="ViewBag.Municipalities" class="form-select" id="ToMunicipalityId" required>
+                    <option value="">-- Select Municipality --</option>
+                </select>
+                <span asp-validation-for="ToMunicipalityId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ToBarangayId" class="form-label">Barangay</label>
+                <select asp-for="ToBarangayId" asp-items="ViewBag.ToBarangays" class="form-select" id="ToBarangayId" required>
+                    <option value="">-- Select Barangay --</option>
+                </select>
+                <span asp-validation-for="ToBarangayId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <label asp-for="Distance" class="form-label">Distance (km)</label>
+            <input asp-for="Distance" type="number" step="0.01" min="0.01" class="form-control" id="Distance" />
+            <span asp-validation-for="Distance" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Recommended Fare</label>
+            <div class="d-flex align-items-center">
+                <span id="recommendedFare" class="fs-4 me-2">-</span>
+                <button type="button" id="btnComputeFare" class="btn btn-secondary">Compute Fare</button>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Fare" class="form-label">Final Fare (editable)</label>
+            <input asp-for="Fare" type="number" step="0.01" min="0" class="form-control" id="Fare" />
+            <span asp-validation-for="Fare" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Create Ticket</button>
+        <a class="btn btn-outline-secondary" href="/">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // ticket.js is loaded in _Layout; page-specific JS can go here if needed
+    </script>
+}
